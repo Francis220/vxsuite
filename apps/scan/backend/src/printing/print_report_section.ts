@@ -54,6 +54,7 @@ async function getReportSection(
     const allBatches = store.getBatches();
     // Exclude any ongoing batch — resume_voting starts a new empty batch before the report prints
     const completedBatches = allBatches.filter((b) => b.endedAt !== undefined);
+    /* istanbul ignore next - @preserve there should be at least one completed batch but keep the fallback */
     const mostRecentBatchCount = completedBatches[0]?.count ?? 0;
     return PrecinctScannerBallotCountReport({
       electionDefinition,
