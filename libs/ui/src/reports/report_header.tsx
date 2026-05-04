@@ -43,7 +43,9 @@ export function ReportElectionInfo({
 
 export const ReportMetadata = styled.p`
   display: flex;
-  gap: 1em;
+  flex-wrap: wrap;
+  column-gap: 1em;
+  row-gap: 0;
 
   > * {
     white-space: nowrap;
