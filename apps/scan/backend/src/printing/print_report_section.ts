@@ -46,12 +46,12 @@ async function getReportSection(
   const pollsTransition = store.getLastPollsTransition();
   assert(pollsTransition);
   assert(pollsTransition.ballotCount === store.getBallotsCounted());
+  const allBatches = store.getBatches();
 
   if (isPollsSuspensionTransition(pollsTransition.type)) {
     debug(
       `polls transition is ${pollsTransition.type}, generating ballot count report`
     );
-    const allBatches = store.getBatches();
     // Exclude any ongoing batch — resume_voting starts a new empty batch before the report prints
     const completedBatches = allBatches.filter((b) => b.endedAt !== undefined);
     /* istanbul ignore next - @preserve there should be at least one completed batch but keep the fallback */
@@ -97,7 +97,7 @@ async function getReportSection(
     : scannerResultsCombined;
 
   const tallyReportBatches =
-    pollsTransition.type === 'close_polls' ? store.getBatches() : [];
+    pollsTransition.type === 'close_polls' ? allBatches : [];
 
   return PrecinctScannerTallyReport({
     electionDefinition,
