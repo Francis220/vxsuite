@@ -51,12 +51,18 @@ async function getReportSection(
     debug(
       `polls transition is ${pollsTransition.type}, generating ballot count report`
     );
+    const allBatches = store.getBatches();
+    // Exclude any ongoing batch — resume_voting starts a new empty batch before the report prints
+    const completedBatches = allBatches.filter((b) => b.endedAt !== undefined);
+    const mostRecentBatchCount = completedBatches[0]?.count ?? 0;
     return PrecinctScannerBallotCountReport({
       electionDefinition,
       electionPackageHash,
       pollingPlaceId,
       precinctSelection,
       totalBallotsScanned: pollsTransition.ballotCount,
+      mostRecentBatchCount,
+      batches: completedBatches,
       pollsTransition: pollsTransition.type,
       pollsTransitionedTime: pollsTransition.time,
       reportPrintedTime: getCurrentTime(),
@@ -89,6 +95,9 @@ async function getReportSection(
       getEmptyElectionResults(electionDefinition.election, true)
     : scannerResultsCombined;
 
+  const tallyReportBatches =
+    pollsTransition.type === 'close_polls' ? store.getBatches() : [];
+
   return PrecinctScannerTallyReport({
     electionDefinition,
     electionPackageHash,
@@ -102,6 +111,7 @@ async function getReportSection(
     reportPrintedTime: getCurrentTime(),
     precinctScannerMachineId: machineId,
     scannedElectionResults,
+    batches: tallyReportBatches,
   });
 }
 
