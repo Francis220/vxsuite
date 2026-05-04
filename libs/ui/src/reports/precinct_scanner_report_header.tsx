@@ -42,6 +42,7 @@ interface Props {
   pollsTransitionedTime: number;
   reportPrintedTime: number;
   precinctScannerMachineId: string;
+  batchId?: string;
 }
 
 export function PrecinctScannerReportHeader({
@@ -55,6 +56,7 @@ export function PrecinctScannerReportHeader({
   pollsTransitionedTime,
   reportPrintedTime,
   precinctScannerMachineId,
+  batchId,
 }: Props): JSX.Element {
   const { election } = electionDefinition;
   const showTallies =
@@ -106,6 +108,7 @@ export function PrecinctScannerReportHeader({
               electionPackageHash
             )}
           />
+          {batchId && <LabeledValue label="Batch ID" value={batchId} />}
         </ReportMetadata>
         <CertificationSignatures />
       </ReportHeader>

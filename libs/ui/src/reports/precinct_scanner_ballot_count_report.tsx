@@ -1,16 +1,11 @@
 import {
+  BatchInfo,
   ElectionDefinition,
   PollsSuspensionTransitionType,
   PrecinctSelection,
 } from '@votingworks/types';
-import {
-  formatFullDateTimeZone,
-  getPollsStateName,
-  getPollsTransitionActionPastTense,
-  getPollsTransitionDestinationState,
-} from '@votingworks/utils';
-import { DateTime } from 'luxon';
 import styled, { ThemeProvider } from 'styled-components';
+import { BatchSummaryTable } from './batch_summary_table';
 import { PrecinctScannerReportHeader } from './precinct_scanner_report_header';
 import { printedReportThemeFn, PrintedReport } from './layout';
 
@@ -47,6 +42,8 @@ interface Props {
   pollingPlaceId?: string;
   precinctSelection?: PrecinctSelection;
   totalBallotsScanned: number;
+  mostRecentBatchCount: number;
+  batches: BatchInfo[];
   pollsTransition: PollsSuspensionTransitionType;
   pollsTransitionedTime: number;
   reportPrintedTime: number;
@@ -60,6 +57,8 @@ export function PrecinctScannerBallotCountReport({
   pollingPlaceId,
   precinctSelection,
   totalBallotsScanned,
+  mostRecentBatchCount,
+  batches,
   pollsTransition,
   pollsTransitionedTime,
   reportPrintedTime,
@@ -87,23 +86,11 @@ export function PrecinctScannerBallotCountReport({
               <dd>{totalBallotsScanned}</dd>
             </div>
             <div>
-              <dt>Polls Status</dt>
-              <dd>
-                {getPollsStateName(
-                  getPollsTransitionDestinationState(pollsTransition)
-                )}
-              </dd>
-            </div>
-            <div>
-              <dt>Time {getPollsTransitionActionPastTense(pollsTransition)}</dt>
-              <dd>
-                {formatFullDateTimeZone(
-                  DateTime.fromMillis(pollsTransitionedTime),
-                  { includeSeconds: true }
-                )}
-              </dd>
+              <dt>Most Recent Batch Scan Count</dt>
+              <dd>{mostRecentBatchCount}</dd>
             </div>
           </dl>
+          <BatchSummaryTable batches={batches} />
         </Contents>
       </PrintedReport>
     </ThemeProvider>
