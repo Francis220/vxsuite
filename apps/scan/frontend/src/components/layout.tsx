@@ -24,6 +24,7 @@ import { SizeMode } from '@votingworks/types';
 import { getConfig, getMachineConfig, getScannerStatus } from '../api';
 import { ScannedBallotCount } from './scanned_ballot_count';
 import { VoterHelpScreen } from './voter_help_screen';
+import { useRereadOnPatCycleComplete } from '../utils/use_reread_on_pat_cycle_complete';
 
 /**
  * At larger text sizes, the election info bar takes up too much valuable screen
@@ -173,6 +174,14 @@ export function Screen(props: ScreenProps): JSX.Element | null {
   const scannerStatusQuery = getScannerStatus.useQuery();
 
   const currentTheme = React.useContext(ThemeContext);
+
+  useRereadOnPatCycleComplete(
+    voterFacing &&
+      !disableReadOnLoad &&
+      !shouldShowLanguageSettings &&
+      !shouldShowVoterSettings &&
+      !shouldShowVoterHelpScreen
+  );
 
   if (!(machineConfigQuery.isSuccess && configQuery.isSuccess)) {
     return null;
