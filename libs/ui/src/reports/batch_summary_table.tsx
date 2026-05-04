@@ -3,12 +3,16 @@ import { formatFullDateTimeZone } from '@votingworks/utils';
 import { DateTime } from 'luxon';
 import styled from 'styled-components';
 import { TD, TH } from '../table';
-import { H2 } from '../typography';
 import { ReportTable } from './layout';
 
 const Container = styled.div`
   margin-top: 2em;
   page-break-inside: avoid;
+`;
+
+const SectionTitle = styled.p`
+  font-size: 1.5em;
+  margin: 0 0 0.25em;
 `;
 
 const BatchTable = styled(ReportTable)`
@@ -28,7 +32,7 @@ interface Props {
 export function BatchSummaryTable({ batches }: Props): JSX.Element {
   return (
     <Container>
-      <H2>Batch Summary</H2>
+      <SectionTitle>Batch Summary</SectionTitle>
       <BatchTable>
         <thead>
           <tr>

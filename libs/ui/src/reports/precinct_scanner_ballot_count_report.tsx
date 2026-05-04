@@ -82,7 +82,7 @@ export function PrecinctScannerBallotCountReport({
         <Contents>
           <dl>
             <div className="ballot-counts">
-              <dt>Sheets Scanned Count</dt>
+              <dt>Total Sheets Scanned Count</dt>
               <dd>{totalBallotsScanned}</dd>
             </div>
             <div>

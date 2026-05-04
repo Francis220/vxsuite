@@ -80,9 +80,9 @@ test('renders info properly', () => {
   );
 
   // Check contents
-  const ballotsScannedCount = screen.getByText('Sheets Scanned Count');
+  const ballotsScannedCount = screen.getByText('Total Sheets Scanned Count');
   expect(ballotsScannedCount.parentElement).toHaveTextContent(
-    'Sheets Scanned Count23'
+    'Total Sheets Scanned Count23'
   );
 
   const mostRecentBatchCount = screen.getByText('Most Recent Batch Scan Count');
