@@ -137,7 +137,7 @@ test('renders batch summary table', () => {
 
   screen.getByText('Batch ID');
   screen.getByText('Sheets Scanned');
-  screen.getByText('Started At');
+  screen.getByText('Polls Opened / Resumed');
   screen.getByText('batch-id-1');
 });
 

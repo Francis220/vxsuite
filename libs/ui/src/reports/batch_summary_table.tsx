@@ -38,7 +38,7 @@ export function BatchSummaryTable({ batches }: Props): JSX.Element {
           <tr>
             <TH>Batch ID</TH>
             <TH narrow>Sheets Scanned</TH>
-            <TH>Started At</TH>
+            <TH>Polls Opened / Resumed</TH>
           </tr>
         </thead>
         <tbody>
@@ -49,6 +49,7 @@ export function BatchSummaryTable({ batches }: Props): JSX.Element {
               <TD>
                 {formatFullDateTimeZone(DateTime.fromISO(batch.startedAt), {
                   includeSeconds: true,
+                  includeWeekday: false,
                 })}
               </TD>
             </tr>

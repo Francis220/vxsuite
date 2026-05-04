@@ -29,7 +29,7 @@ test('renders column headers and no data rows when batches is empty', () => {
   const headers = within(headerRow).getAllByRole('columnheader');
   expect(headers[0]).toHaveTextContent('Batch ID');
   expect(headers[1]).toHaveTextContent('Sheets Scanned');
-  expect(headers[2]).toHaveTextContent('Started At');
+  expect(headers[2]).toHaveTextContent('Polls Opened / Resumed');
 });
 
 test('renders a single batch row with id, count, and formatted date', () => {
