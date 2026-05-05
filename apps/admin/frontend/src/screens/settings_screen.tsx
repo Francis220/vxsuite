@@ -21,11 +21,11 @@ import { NavigationScreen } from '../components/navigation_screen';
 import {
   formatUsbDrive,
   getNetworkStatus,
-  isMultiStationAdjudicationEnabled,
   logOut,
   setMachineMode,
   useApiClient,
 } from '../api';
+import { isMultiStationAdjudicationEnabled } from '../shared_api';
 
 export function SettingsScreen(): JSX.Element | null {
   const { auth, electionDefinition, usbDriveStatus } = useContext(AppContext);

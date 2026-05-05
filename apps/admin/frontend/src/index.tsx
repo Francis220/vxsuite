@@ -17,11 +17,12 @@ import { assert } from '@votingworks/basics';
 import { LogSource, BaseLogger } from '@votingworks/logging';
 import { App as ServerApp } from './app';
 import { ClientApp } from './client/client_app';
-import { createApiClient, isMultiStationAdjudicationEnabled } from './api';
+import { createApiClient } from './api';
 import {
   SharedApiClientContext,
   createSharedQueryClient,
   getMachineMode,
+  isMultiStationAdjudicationEnabled,
   systemCallApi,
 } from './shared_api';
 

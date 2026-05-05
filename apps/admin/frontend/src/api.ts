@@ -99,18 +99,6 @@ export const getIsClientAdjudicationEnabled = {
   },
 } as const;
 
-export const isMultiStationAdjudicationEnabled = {
-  queryKey(): QueryKey {
-    return ['isMultiStationAdjudicationEnabled'];
-  },
-  useQuery() {
-    const apiClient = useApiClient();
-    return useQuery(this.queryKey(), () =>
-      apiClient.isMultiStationAdjudicationEnabled()
-    );
-  },
-} as const;
-
 export const setIsClientAdjudicationEnabled = {
   useMutation() {
     const apiClient = useApiClient();

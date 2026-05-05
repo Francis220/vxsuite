@@ -33,11 +33,12 @@ import styled from 'styled-components';
 import { AppContext } from '../contexts/app_context';
 import { routerPaths } from '../router_paths';
 import {
+  isMultiStationAdjudicationEnabled,
   sharedEjectUsbDrive,
   sharedLogOut,
   systemCallApi,
 } from '../shared_api';
-import { getNetworkStatus, isMultiStationAdjudicationEnabled } from '../api';
+import { getNetworkStatus } from '../api';
 import { NavItem, Sidebar } from './sidebar';
 
 const Row = styled.div`

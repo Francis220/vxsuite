@@ -28,9 +28,9 @@ import {
   getNetworkStatus,
   getQualifiedWriteInCandidates,
   getSystemSettings,
-  isMultiStationAdjudicationEnabled,
   setIsClientAdjudicationEnabled,
 } from '../api';
+import { isMultiStationAdjudicationEnabled } from '../shared_api';
 import { routerPaths } from '../router_paths';
 
 const CardStack = styled.div`
