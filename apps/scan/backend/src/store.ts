@@ -637,8 +637,10 @@ export class Store {
    * Marks the batch with id `batchId` as finished.
    */
   finishBatch({ batchId, error }: { batchId: string; error?: string }): void {
+    const endedAt = new Date(getCurrentTime()).toISOString();
     this.client.run(
-      'update batches set ended_at = current_timestamp, error = ? where id = ?',
+      'update batches set ended_at = ?, error = ? where id = ?',
+      endedAt,
       error ?? null,
       batchId
     );
