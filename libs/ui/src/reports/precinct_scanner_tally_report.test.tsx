@@ -284,9 +284,7 @@ test('shows batch ID in header metadata for single batch (close_polls)', () => {
   );
 
   const batchIdLabel = screen.getByText('Batch ID:');
-  expect(batchIdLabel.parentElement).toHaveTextContent(
-    'Batch ID: single-batch-uuid-abc'
-  );
+  expect(batchIdLabel.parentElement).toHaveTextContent('Batch ID: single-abc');
   expect(screen.queryByText('Batch Summary')).toBeNull();
 });
 
@@ -311,8 +309,8 @@ test('shows batch table (not header batch ID) for multiple batches (close_polls)
 
   expect(screen.queryByText('Batch ID:')).toBeNull();
   screen.getByText('Batch ID');
-  screen.getByText('single-batch-uuid-abc');
-  screen.getByText('second-batch-uuid-def');
+  screen.getByText('single-abc');
+  screen.getByText('second-def');
 });
 
 test('shows no batch info when batches is empty (open_polls)', () => {

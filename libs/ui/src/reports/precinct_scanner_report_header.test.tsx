@@ -205,9 +205,7 @@ test('renders batch ID in metadata when provided', () => {
   );
 
   const batchIdLabel = screen.getByText('Batch ID:');
-  expect(batchIdLabel.parentElement).toHaveTextContent(
-    'Batch ID: test-batch-uuid-123'
-  );
+  expect(batchIdLabel.parentElement).toHaveTextContent('Batch ID: test-123');
 });
 
 test('does not render batch ID when not provided', () => {
