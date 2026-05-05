@@ -52,10 +52,9 @@ async function getReportSection(
     debug(
       `polls transition is ${pollsTransition.type}, generating ballot count report`
     );
-    // Exclude any ongoing batch — resume_voting starts a new empty batch before the report prints
-    const completedBatches = allBatches.filter((b) => b.endedAt !== undefined);
     /* istanbul ignore next - @preserve there should be at least one completed batch but keep the fallback */
-    const mostRecentBatchCount = completedBatches[0]?.count ?? 0;
+    const mostRecentBatchCount =
+      allBatches.find((b) => b.endedAt !== undefined)?.count ?? 0;
     return PrecinctScannerBallotCountReport({
       electionDefinition,
       electionPackageHash,
@@ -63,7 +62,7 @@ async function getReportSection(
       precinctSelection,
       totalBallotsScanned: pollsTransition.ballotCount,
       mostRecentBatchCount,
-      batches: completedBatches,
+      batches: allBatches,
       pollsTransition: pollsTransition.type,
       pollsTransitionedTime: pollsTransition.time,
       reportPrintedTime: getCurrentTime(),
