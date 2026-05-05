@@ -303,7 +303,7 @@ export function getBooleanEnvVarConfig(
     case BooleanEnvironmentVariableName.SKIP_CAST_VOTE_RECORDS_AUTHENTICATION:
       return {
         name,
-        allowInProduction: false,
+        allowInProduction: true,
         autoEnableInDevelopment: false,
       };
     case BooleanEnvironmentVariableName.USE_MOCK_PAPER_HANDLER:
