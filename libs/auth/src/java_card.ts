@@ -9,6 +9,7 @@ import readline from 'node:readline/promises';
 import { v4 as uuid } from 'uuid';
 import {
   assert,
+  assertDefined,
   extractErrorMessage,
   throwIllegalValue,
 } from '@votingworks/basics';
@@ -226,10 +227,12 @@ Place that file in ${workingDirectory} and press enter. `);
 export class JavaCard implements Card {
   private readonly cardProgrammingConfig?: CardProgrammingConfig;
   private readonly cardReader: CardReader;
-  // See TestJavaCard in test/utils.ts to understand why this is protected instead of private
-  protected cardStatus: CardStatus;
   private readonly generateChallenge: () => string;
   private readonly vxCertAuthorityCertPath: string;
+
+  // See TestJavaCard in test/utils.ts to understand why these are protected instead of private
+  protected cardStatus: CardStatus;
+  protected cardIdentityCert?: Buffer;
 
   constructor(
     // Support specifying a custom config for tests
@@ -286,9 +289,7 @@ export class JavaCard implements Card {
   async checkPin(pin: string): Promise<CheckPinResponse> {
     await this.selectApplet();
 
-    const cardIdentityCert = await this.retrieveCert(
-      CARD_IDENTITY_CERT.OBJECT_ID
-    );
+    const cardIdentityCert = assertDefined(this.cardIdentityCert);
     try {
       // Verify that the card has a private key that corresponds to the public key in the card
       // identity cert
@@ -665,6 +666,8 @@ export class JavaCard implements Card {
         DEFAULT_PIN
       );
     }
+
+    this.cardIdentityCert = cardIdentityCert;
 
     const numIncorrectPinAttempts = cardDoesNotHavePin
       ? undefined
