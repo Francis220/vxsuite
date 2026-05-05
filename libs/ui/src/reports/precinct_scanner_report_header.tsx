@@ -6,6 +6,7 @@ import {
   pollingPlaceFromElection,
   PollsTransitionType,
   PrecinctSelection,
+  Tabulation,
 } from '@votingworks/types';
 import {
   formatFullDateTimeZone,
@@ -108,7 +109,12 @@ export function PrecinctScannerReportHeader({
               electionPackageHash
             )}
           />
-          {batchId && <LabeledValue label="Batch ID" value={batchId} />}
+          {batchId && (
+            <LabeledValue
+              label="Batch ID"
+              value={Tabulation.formatBatchId(batchId)}
+            />
+          )}
         </ReportMetadata>
         <CertificationSignatures />
       </ReportHeader>

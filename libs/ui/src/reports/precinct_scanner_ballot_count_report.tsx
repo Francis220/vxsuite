@@ -11,29 +11,11 @@ import { printedReportThemeFn, PrintedReport } from './layout';
 
 const Contents = styled.div`
   padding-top: 2em;
+`;
 
-  & dd {
-    margin: 0 0 1em;
-    font-size: 2em;
-    font-weight: 600;
-  }
-
-  & dt {
-    font-size: 1.5em;
-  }
-
-  & .ballot-counts {
-    margin-bottom: 2em;
-
-    & dd {
-      margin-bottom: 0;
-      font-size: 6em;
-    }
-
-    & dt {
-      font-size: 3em;
-    }
-  }
+const CountLine = styled.p`
+  font-size: 1.5em;
+  margin: 0 0 1.5em;
 `;
 
 interface Props {
@@ -42,7 +24,7 @@ interface Props {
   pollingPlaceId?: string;
   precinctSelection?: PrecinctSelection;
   totalBallotsScanned: number;
-  mostRecentBatchCount: number;
+  mostRecentBatchCount?: number;
   batches: BatchInfo[];
   pollsTransition: PollsSuspensionTransitionType;
   pollsTransitionedTime: number;
@@ -80,16 +62,14 @@ export function PrecinctScannerBallotCountReport({
           precinctScannerMachineId={precinctScannerMachineId}
         />
         <Contents>
-          <dl>
-            <div className="ballot-counts">
-              <dt>Total Sheets Scanned Count</dt>
-              <dd>{totalBallotsScanned}</dd>
-            </div>
-            <div>
-              <dt>Most Recent Batch Scan Count</dt>
-              <dd>{mostRecentBatchCount}</dd>
-            </div>
-          </dl>
+          <CountLine>
+            Total Sheets Scanned Count: {totalBallotsScanned}
+          </CountLine>
+          {mostRecentBatchCount !== undefined && (
+            <CountLine>
+              Most Recent Batch Scan Count: {mostRecentBatchCount}
+            </CountLine>
+          )}
           <BatchSummaryTable batches={batches} />
         </Contents>
       </PrintedReport>

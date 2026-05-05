@@ -80,15 +80,8 @@ test('renders info properly', () => {
   );
 
   // Check contents
-  const ballotsScannedCount = screen.getByText('Total Sheets Scanned Count');
-  expect(ballotsScannedCount.parentElement).toHaveTextContent(
-    'Total Sheets Scanned Count23'
-  );
-
-  const mostRecentBatchCount = screen.getByText('Most Recent Batch Scan Count');
-  expect(mostRecentBatchCount.parentElement).toHaveTextContent(
-    'Most Recent Batch Scan Count10'
-  );
+  screen.getByText('Total Sheets Scanned Count: 23');
+  screen.getByText('Most Recent Batch Scan Count: 10');
 
   expect(screen.queryByText('Polls Status')).toBeNull();
   expect(screen.queryByText('Time Voting Paused')).toBeNull();
@@ -116,6 +109,27 @@ test('renders precinct selection', () => {
   screen.getByText('Voting Paused Report • All Precincts');
 });
 
+test('omits most recent batch count on resume_voting', () => {
+  setPollingPlacesEnabled(false);
+
+  render(
+    <PrecinctScannerBallotCountReport
+      electionDefinition={electionGeneralDefinition}
+      electionPackageHash="test-election-package-hash"
+      precinctSelection={ALL_PRECINCTS_SELECTION}
+      totalBallotsScanned={23}
+      batches={testBatches}
+      pollsTransition="resume_voting"
+      pollsTransitionedTime={pollsTransitionedTime}
+      reportPrintedTime={reportPrintedTime}
+      isLiveMode={false}
+      precinctScannerMachineId="SC-01-000"
+    />
+  );
+
+  expect(screen.queryByText('Most Recent Batch Scan Count')).toBeNull();
+});
+
 test('renders batch summary table', () => {
   setPollingPlacesEnabled(false);
 
@@ -138,7 +152,7 @@ test('renders batch summary table', () => {
   screen.getByText('Batch ID');
   screen.getByText('Sheets Scanned');
   screen.getByText('Polls Opened / Resumed');
-  screen.getByText('batch-id-1');
+  screen.getByText('batch-1');
 });
 
 function setPollingPlacesEnabled(enabled: boolean) {

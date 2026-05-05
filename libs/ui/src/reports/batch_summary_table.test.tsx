@@ -41,7 +41,7 @@ test('renders a single batch row with id, count, and formatted dates', () => {
 
   const [, dataRow] = rows;
   const cells = within(dataRow).getAllByRole('cell');
-  expect(cells[0]).toHaveTextContent('batch-id-1');
+  expect(cells[0]).toHaveTextContent('batch-1');
   expect(cells[1]).toHaveTextContent('10');
   expect(cells[2]).toHaveTextContent('Sep 19, 2021, 3:00 AM');
   expect(cells[3]).toHaveTextContent('Sep 19, 2021, 3:05 AM');
@@ -64,13 +64,13 @@ test('renders multiple batches in order', () => {
 
   const [, row1, row2] = rows;
   const row1Cells = within(row1).getAllByRole('cell');
-  expect(row1Cells[0]).toHaveTextContent('batch-id-1');
+  expect(row1Cells[0]).toHaveTextContent('batch-1');
   expect(row1Cells[1]).toHaveTextContent('10');
   expect(row1Cells[2]).toHaveTextContent('Sep 19, 2021, 3:00 AM');
   expect(row1Cells[3]).toHaveTextContent('Sep 19, 2021, 3:05 AM');
 
   const row2Cells = within(row2).getAllByRole('cell');
-  expect(row2Cells[0]).toHaveTextContent('batch-id-2');
+  expect(row2Cells[0]).toHaveTextContent('batch-2');
   expect(row2Cells[1]).toHaveTextContent('5');
   expect(row2Cells[2]).toHaveTextContent('Sep 19, 2021, 4:00 AM');
   expect(row2Cells[3]).toHaveTextContent('Sep 19, 2021, 4:30 AM');

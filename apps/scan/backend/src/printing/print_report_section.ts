@@ -54,7 +54,9 @@ async function getReportSection(
     );
     /* istanbul ignore next - @preserve there should be at least one completed batch but keep the fallback */
     const mostRecentBatchCount =
-      allBatches.find((b) => b.endedAt !== undefined)?.count ?? 0;
+      pollsTransition.type === 'pause_voting'
+        ? allBatches.find((b) => b.endedAt !== undefined)?.count ?? 0
+        : undefined;
     return PrecinctScannerBallotCountReport({
       electionDefinition,
       electionPackageHash,
