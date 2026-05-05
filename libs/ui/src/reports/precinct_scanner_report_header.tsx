@@ -85,7 +85,7 @@ export function PrecinctScannerReportHeader({
         <ReportTitle>{reportTitle}</ReportTitle>
         {partyLabel && <ReportSubtitle>{partyLabel}</ReportSubtitle>}
         <ReportElectionInfo election={election} />
-        <ReportMetadata>
+        <ReportMetadata wrapItems={!!batchId}>
           <LabeledValue
             label={getPollsTransitionActionPastTense(pollsTransition)}
             value={formatFullDateTimeZone(

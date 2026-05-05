@@ -49,14 +49,12 @@ export function BatchSummaryTable({ batches }: Props): JSX.Element {
               <TD narrow>{batch.count}</TD>
               <TD>
                 {formatFullDateTimeZone(DateTime.fromISO(batch.startedAt), {
-                  includeSeconds: true,
                   includeWeekday: false,
                 })}
               </TD>
               <TD>
                 {batch.endedAt
                   ? formatFullDateTimeZone(DateTime.fromISO(batch.endedAt), {
-                      includeSeconds: true,
                       includeWeekday: false,
                     })
                   : '—'}

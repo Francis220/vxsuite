@@ -43,8 +43,8 @@ test('renders a single batch row with id, count, and formatted dates', () => {
   const cells = within(dataRow).getAllByRole('cell');
   expect(cells[0]).toHaveTextContent('batch-id-1');
   expect(cells[1]).toHaveTextContent('10');
-  expect(cells[2]).toHaveTextContent('Sep 19, 2021, 3:00:00 AM');
-  expect(cells[3]).toHaveTextContent('Sep 19, 2021, 3:05:00 AM');
+  expect(cells[2]).toHaveTextContent('Sep 19, 2021, 3:00 AM');
+  expect(cells[3]).toHaveTextContent('Sep 19, 2021, 3:05 AM');
 });
 
 test('renders a dash for a batch with no end time', () => {
@@ -66,12 +66,12 @@ test('renders multiple batches in order', () => {
   const row1Cells = within(row1).getAllByRole('cell');
   expect(row1Cells[0]).toHaveTextContent('batch-id-1');
   expect(row1Cells[1]).toHaveTextContent('10');
-  expect(row1Cells[2]).toHaveTextContent('Sep 19, 2021, 3:00:00 AM');
-  expect(row1Cells[3]).toHaveTextContent('Sep 19, 2021, 3:05:00 AM');
+  expect(row1Cells[2]).toHaveTextContent('Sep 19, 2021, 3:00 AM');
+  expect(row1Cells[3]).toHaveTextContent('Sep 19, 2021, 3:05 AM');
 
   const row2Cells = within(row2).getAllByRole('cell');
   expect(row2Cells[0]).toHaveTextContent('batch-id-2');
   expect(row2Cells[1]).toHaveTextContent('5');
-  expect(row2Cells[2]).toHaveTextContent('Sep 19, 2021, 4:00:00 AM');
-  expect(row2Cells[3]).toHaveTextContent('Sep 19, 2021, 4:30:00 AM');
+  expect(row2Cells[2]).toHaveTextContent('Sep 19, 2021, 4:00 AM');
+  expect(row2Cells[3]).toHaveTextContent('Sep 19, 2021, 4:30 AM');
 });
